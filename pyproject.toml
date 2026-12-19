@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sr-metric-audit"
+version = "0.1.0"
+description = "Explain changes in PSNR and SSIM on the same saved image pairs."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "Pillow>=10"]
+keywords = ["super-resolution", "PSNR", "SSIM", "reproducibility"]
+
+[project.urls]
+Repository = "https://github.com/shengmaoque-commits/sr-metric-audit"
+Issues = "https://github.com/shengmaoque-commits/sr-metric-audit/issues"
+
+[project.scripts]
+sr-metric-audit = "sr_metric_audit.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

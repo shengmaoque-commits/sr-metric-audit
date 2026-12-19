@@ -1,0 +1,130 @@
+{
+  "protocol": {
+    "schema_version": 1,
+    "versions": {
+      "sr-metric-audit": "0.1.0",
+      "numpy": "2.5.5",
+      "Pillow": "13.0.0"
+    },
+    "source": "synthetic demo",
+    "sr_suffix": "",
+    "gt_suffix": "",
+    "crop_pixels_each_side": [
+      0,
+      4
+    ],
+    "input": "uint8 RGB, grayscale replicated, no resizing, EXIF rotation or ICC conversion",
+    "spaces": {
+      "rgb": "3 channels",
+      "y-full": "(299 R + 587 G + 114 B) / 1000",
+      "y-limited": "16 + (219 / 255) * y-full"
+    },
+    "precision": "float64 metrics",
+    "peak": 255.0,
+    "psnr": {
+      "per_image": "-10 log10(MSE / peak^2)",
+      "epsilon_variant": "add epsilon to normalized per-image MSE before log10",
+      "epsilon": 1e-08,
+      "pooled_mse": "sum(sse) / sum(samples), counting color channels",
+      "perfect": "inf (string in JSON), included in the image mean"
+    },
+    "ssim": {
+      "window": "11x11 Gaussian, sigma=1.5, valid, population covariance, K1=0.01, K2=0.03",
+      "aggregation": "mean over windows, then channels, then images",
+      "rounded": "round inputs to nearest integer with ties to even",
+      "rounded_nonneg": "rounded inputs, clamp local contrast-structure at zero"
+    }
+  },
+  "results": [
+    {
+      "crop": 0,
+      "space": "rgb",
+      "images": 2,
+      "perfect_count": 0,
+      "samples": 46080,
+      "sse": 9224200.0,
+      "pooled_mse": 200.17795138888889,
+      "pooled_psnr_db": 25.116641204792145,
+      "mean_psnr_db": 25.44973178130902,
+      "mean_psnr_eps_db": 25.449716438670766,
+      "mean_ssim": 0.6627034977492032,
+      "mean_ssim_rounded": 0.6627034977492032,
+      "mean_ssim_rounded_nonneg": 0.6627034977492032
+    },
+    {
+      "crop": 0,
+      "space": "y-full",
+      "images": 2,
+      "perfect_count": 0,
+      "samples": 15360,
+      "sse": 1188059.670304,
+      "pooled_mse": 77.34763478541666,
+      "pooled_psnr_db": 29.246333229275116,
+      "mean_psnr_db": 28.60689510821514,
+      "mean_psnr_eps_db": 28.60686218154019,
+      "mean_ssim": 0.9476396174101138,
+      "mean_ssim_rounded": 0.9462298435052405,
+      "mean_ssim_rounded_nonneg": 0.9462298435052405
+    },
+    {
+      "crop": 0,
+      "space": "y-limited",
+      "images": 2,
+      "perfect_count": 0,
+      "samples": 15360,
+      "sse": 876286.5028442929,
+      "pooled_mse": 57.04990252892532,
+      "pooled_psnr_db": 30.56825454115185,
+      "mean_psnr_db": 29.928816420091877,
+      "mean_psnr_eps_db": 29.928771778530855,
+      "mean_ssim": 0.955598853714808,
+      "mean_ssim_rounded": 0.9541040658189309,
+      "mean_ssim_rounded_nonneg": 0.9541040658189309
+    },
+    {
+      "crop": 4,
+      "space": "rgb",
+      "images": 2,
+      "perfect_count": 0,
+      "samples": 38400,
+      "sse": 4108800.0,
+      "pooled_mse": 107.0,
+      "pooled_psnr_db": 27.83696583182701,
+      "mean_psnr_db": 33.07930382548004,
+      "mean_psnr_eps_db": 33.07911630143948,
+      "mean_ssim": 0.6938969434792914,
+      "mean_ssim_rounded": 0.6938969434792914,
+      "mean_ssim_rounded_nonneg": 0.6938969434792914
+    },
+    {
+      "crop": 4,
+      "space": "y-full",
+      "images": 2,
+      "perfect_count": 0,
+      "samples": 12800,
+      "sse": 41466.0096,
+      "pooled_mse": 3.2395319999999996,
+      "pooled_psnr_db": 43.02598086617501,
+      "mean_psnr_db": 48.26831885982805,
+      "mean_psnr_eps_db": 48.262132645782565,
+      "mean_ssim": 0.9820070030666508,
+      "mean_ssim_rounded": 0.9804797982835078,
+      "mean_ssim_rounded_nonneg": 0.9804797982835078
+    },
+    {
+      "crop": 4,
+      "space": "y-limited",
+      "images": 2,
+      "perfect_count": 0,
+      "samples": 12800,
+      "sse": 30584.410402546713,
+      "pooled_mse": 2.389407062698962,
+      "pooled_psnr_db": 44.347902178051754,
+      "mean_psnr_db": 49.590240171704785,
+      "mean_psnr_eps_db": 49.58185674393646,
+      "mean_ssim": 0.9851598410930864,
+      "mean_ssim_rounded": 0.983554935830848,
+      "mean_ssim_rounded_nonneg": 0.983554935830848
+    }
+  ]
+}
